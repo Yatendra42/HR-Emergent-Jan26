@@ -99,7 +99,7 @@
     --navbar-height: 64px;
   }
 
-  .dark {
+.dark {
     /* Primary Colors - Brighter for dark backgrounds */
     --primary: 217 91% 65%;
     --primary-foreground: 0 0% 100%;
