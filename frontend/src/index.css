@@ -1,115 +1,364 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-    margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
+/* HRMS Design System - Professional Enterprise Theme */
+@layer base {
+  :root {
+    /* Primary Colors - Blue palette for enterprise professionalism */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 217 91% 50%;
+    --primary-light: 214 95% 93%;
+    
+    /* Secondary Colors */
+    --secondary: 215 16% 47%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 214 32% 91%;
+    
+    /* Background & Foreground */
+    --background: 210 20% 98%;
+    --foreground: 220 13% 9%;
+    
+    /* Card & Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 9%;
+    --card-hover: 210 17% 95%;
+    
+    /* Popover & Modals */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 9%;
+    
+    /* Muted Elements */
+    --muted: 210 17% 95%;
+    --muted-foreground: 215 16% 47%;
+    
+    /* Accent */
+    --accent: 210 17% 95%;
+    --accent-foreground: 220 13% 9%;
+    
+    /* Status Colors - Light Mode */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 152 76% 91%;
+    --success-dark: 160 100% 18%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 48 96% 89%;
+    --warning-dark: 28 80% 29%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-light: 0 86% 94%;
+    --destructive-dark: 0 74% 42%;
+    
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+    --info-light: 214 95% 93%;
+    --info-dark: 217 91% 32%;
+    
+    /* Leave Type Colors */
+    --casual: 258 90% 66%;
+    --casual-light: 258 80% 93%;
+    --casual-dark: 258 80% 30%;
+    
+    --sick: 38 92% 50%;
+    --sick-light: 48 96% 89%;
+    --sick-dark: 28 80% 29%;
+    
+    --earned: 160 84% 39%;
+    --earned-light: 152 76% 91%;
+    --earned-dark: 160 100% 18%;
+    
+    /* Borders & Inputs */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+    
+    /* Radius */
+    --radius: 0.5rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    
+    /* Chart Colors */
+    --chart-1: 217 91% 60%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 258 90% 66%;
+    --chart-5: 0 84% 60%;
+    
+    /* Sidebar */
+    --sidebar-width: 256px;
+    --sidebar-collapsed-width: 64px;
+    --navbar-height: 64px;
+  }
 
-code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+  .dark {
+    /* Primary Colors - Brighter for dark backgrounds */
+    --primary: 217 91% 65%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 217 91% 55%;
+    --primary-light: 217 90% 18%;
+    
+    /* Secondary Colors */
+    --secondary: 215 20% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 215 25% 23%;
+    
+    /* Background & Foreground - Slate dark theme */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    
+    /* Card & Surfaces - Elevated slate */
+    --card: 217 33% 17%;
+    --card-foreground: 210 40% 98%;
+    --card-hover: 217 30% 23%;
+    
+    /* Popover & Modals */
+    --popover: 217 30% 23%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Muted Elements */
+    --muted: 217 30% 23%;
+    --muted-foreground: 215 20% 65%;
+    
+    /* Accent */
+    --accent: 217 30% 23%;
+    --accent-foreground: 210 40% 98%;
+    
+    /* Status Colors - Dark Mode (Brighter for visibility) */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 143 64% 16%;
+    --success-dark: 138 76% 75%;
+    
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 28 50% 18%;
+    --warning-dark: 48 96% 78%;
+    
+    --destructive: 0 72% 63%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-light: 0 63% 19%;
+    --destructive-dark: 0 86% 84%;
+    
+    --info: 217 91% 65%;
+    --info-foreground: 0 0% 100%;
+    --info-light: 217 90% 18%;
+    --info-dark: 214 95% 83%;
+    
+    /* Leave Type Colors - Dark Mode (Brighter variants) */
+    --casual: 258 90% 76%;
+    --casual-light: 258 60% 20%;
+    --casual-dark: 258 80% 85%;
+    
+    --sick: 45 93% 55%;
+    --sick-light: 28 50% 18%;
+    --sick-dark: 48 96% 78%;
+    
+    --earned: 142 71% 55%;
+    --earned-light: 143 64% 16%;
+    --earned-dark: 138 76% 75%;
+    
+    /* Borders & Inputs */
+    --border: 217 30% 30%;
+    --input: 217 30% 30%;
+    --ring: 217 91% 65%;
+    
+    /* Shadows - Enhanced for dark mode */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    
+    /* Chart Colors */
+    --chart-1: 217 91% 65%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 45 93% 47%;
+    --chart-4: 258 90% 76%;
+    --chart-5: 0 72% 63%;
+  }
 }
 
 @layer base {
-    :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
-        --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
-    }
-    .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
-    }
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  
+  /* Smooth theme transitions */
+  body,
+  .theme-transition * {
+    transition: background-color 300ms ease-in-out,
+                color 150ms ease-in-out,
+                border-color 200ms ease-in-out,
+                box-shadow 200ms ease-in-out;
+  }
+  
+  /* Debug wrapper styles */
+  [data-debug-wrapper="true"] {
+    display: contents !important;
+  }
 }
 
-@layer base {
-    * {
-        @apply border-border;
+@layer components {
+  /* Custom scrollbar for light/dark mode */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-muted rounded-lg;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-lg hover:bg-muted-foreground/50;
+  }
+  
+  /* Leave type accent borders */
+  .leave-casual {
+    border-left: 4px solid hsl(var(--casual));
+  }
+  
+  .leave-sick {
+    border-left: 4px solid hsl(var(--sick));
+  }
+  
+  .leave-earned {
+    border-left: 4px solid hsl(var(--earned));
+  }
+  
+  /* Status indicator dots */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+  
+  .status-dot-success {
+    @apply bg-success;
+  }
+  
+  .status-dot-warning {
+    @apply bg-warning;
+  }
+  
+  .status-dot-destructive {
+    @apply bg-destructive;
+  }
+  
+  .status-dot-info {
+    @apply bg-info;
+  }
+  
+  /* Animation keyframes */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
     }
-    body {
-        @apply bg-background text-foreground;
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
+    }
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.3s ease-out;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--muted-foreground) / 0.1) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+  
+  /* Card variants */
+  .card-interactive {
+    @apply cursor-pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+  
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  /* Table row highlight on hover */
+  .table-row-hover:hover {
+    @apply bg-muted/50;
+  }
+  
+  /* Focus visible ring */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+  
+  /* Gradient accents */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-hover)) 100%);
+  }
+  
+  .gradient-success {
+    background: linear-gradient(135deg, hsl(var(--success)) 0%, hsl(var(--earned)) 100%);
+  }
 }
 
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
-    }
-
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
-    }
+@layer utilities {
+  /* Text balance for headings */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Container padding utilities */
+  .container-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* No scrollbar utility */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
