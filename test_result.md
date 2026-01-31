@@ -101,3 +101,112 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test the HRMS Leave & Employee Management System at https://hrms-leave-portal.preview.emergentagent.com"
+
+frontend:
+  - task: "Login Page Functionality"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/LoginPage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing - need to verify login page loads, demo buttons work, and authentication functions properly"
+
+  - task: "Employee Dashboard"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/employee/Dashboard.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test leave balance cards, quick actions, upcoming leaves, and holidays sections"
+
+  - task: "Leave Application Flow"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/employee/LeaveApply.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test leave type dropdown, date pickers, form validation, and submission"
+
+  - task: "Leave History"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/employee/LeaveHistory.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test table display, filters (leave type, status), and pagination"
+
+  - task: "HR Admin Dashboard"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/hr/Dashboard.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test stats cards, pending approvals table, and approve/reject actions"
+
+  - task: "Theme Toggle"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/context/ThemeContext.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test dark mode toggle from user dropdown and verify it applies correctly"
+
+  - task: "Navigation"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/layout/Sidebar.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test sidebar navigation, breadcrumb navigation, and user dropdown menu"
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+
+test_plan:
+  current_focus:
+    - "Login Page Functionality"
+    - "Employee Dashboard"
+    - "Leave Application Flow"
+    - "Leave History"
+    - "HR Admin Dashboard"
+    - "Theme Toggle"
+    - "Navigation"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "testing"
+    - message: "Starting comprehensive testing of HRMS Leave & Employee Management System. Will test all major features including login, dashboards, leave management, and navigation."
