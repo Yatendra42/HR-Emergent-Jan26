@@ -5,8 +5,7 @@
 @tailwind utilities;
 
 /* HRMS Design System - Professional Enterprise Theme */
-@layer base {
-  :root {
+:root {
     /* Primary Colors - Blue palette for enterprise professionalism */
     --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
